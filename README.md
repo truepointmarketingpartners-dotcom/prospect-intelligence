@@ -45,10 +45,10 @@ Card prices are higher than agent prices because Stripe has a $0.50 minimum and 
 
 | Method | Path | Price | What it does |
 | --- | --- | --- | --- |
-| POST | `/v1/extract_claims` | $0.05 | Split text into checkable claims |
-| POST | `/v1/verify_claim` | $1.00 | Check one claim (Wikipedia) |
-| POST | `/v1/check_answer` | $1.00 | Split an AI answer into claims and check each (Wikipedia) |
-| POST | `/v1/deep_verify` | $0.75 | Check against six sources: Wikipedia, Wikidata, Google News titles, Europe PMC, FRED, SEC EDGAR. Async: poll `GET /v1/jobs/:id` (free) |
+| POST | `/v1/extract_claims` | $0.01 | Split text into checkable claims |
+| POST | `/v1/verify_claim` | $0.03 | Check one claim (Wikipedia) |
+| POST | `/v1/check_answer` | $0.03 | Split an AI answer into claims and check each (Wikipedia) |
+| POST | `/v1/deep_verify` | $0.10 | Check against six sources: Wikipedia, Wikidata, Google News titles, Europe PMC, FRED, SEC EDGAR. Async: poll `GET /v1/jobs/:id` (free) |
 
 Verdicts: `supported`, `contradicted`, `outdated`, `mixed`, `insufficient_evidence`.
 
@@ -56,11 +56,11 @@ Verdicts: `supported`, `contradicted`, `outdated`, `mixed`, `insufficient_eviden
 
 | Method | Path | Price | What it does |
 | --- | --- | --- | --- |
-| POST | `/v1/email` | $0.08, **charged only when an address is found** | One work email for a name at a domain, with verification status, source and a `send` / `send_with_caution` / `verify_first` / `do_not_send` recommendation |
-| POST | `/v1/basic` | $0.10 | `research_company` |
-| POST | `/v1/enriched` | $0.75 | `enrich_prospect` |
-| POST | `/v1/tools` | $0.75 | Any one named tool: research_company, research_person, find_decision_makers, analyze_marketing_opportunity, identify_buying_signals, enrich_prospect, score_prospect, generate_prospect_brief |
-| POST | `/v1/deep` | $3.00 | Full prospect brief with a 0–90 score |
+| POST | `/v1/email` | $0.04, **charged only when an address is found** | One work email for a name at a domain, with verification status, source and a `send` / `send_with_caution` / `verify_first` / `do_not_send` recommendation |
+| POST | `/v1/basic` | $0.01 | `research_company` |
+| POST | `/v1/enriched` | $0.05 | `enrich_prospect` |
+| POST | `/v1/tools` | $0.05 | Any one named tool: research_company, research_person, find_decision_makers, analyze_marketing_opportunity, identify_buying_signals, enrich_prospect, score_prospect, generate_prospect_brief |
+| POST | `/v1/deep` | $0.10 | Full prospect brief with a 0–90 score |
 
 ## Sample request and response
 
@@ -113,7 +113,7 @@ Paid on Base: [tx 0x839f…a901](https://basescan.org/tx/0x839f3413d7f73434e982c
   "accepts": [{
     "scheme": "exact",
     "network": "eip155:8453",
-    "amount": "80000",
+    "amount": "40000",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "payTo": "0x485FfC037f02dDDc154A454a9cA89C4B1b29e25b",
     "maxTimeoutSeconds": 300,
@@ -122,7 +122,7 @@ Paid on Base: [tx 0x839f…a901](https://basescan.org/tx/0x839f3413d7f73434e982c
 }
 ```
 
-(`80000` = $0.08 for `/v1/email`. The asset is USDC on Base.)
+(`40000` = $0.04 for `/v1/email`. The asset is USDC on Base.)
 
 ## Errors
 
